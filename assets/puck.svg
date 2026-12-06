@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="puckBody" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#3a4250"/>
+      <stop offset="55%" stop-color="#191d24"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </radialGradient>
+    <linearGradient id="puckRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#606b7d" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#111419" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="34" cy="36" rx="24" ry="24" fill="rgba(7, 25, 48, 0.36)"/>
+  <circle cx="32" cy="32" r="24" fill="url(#puckRim)" stroke="#05070a" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="20.5" fill="url(#puckBody)"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <circle cx="32" cy="32" r="7.5" fill="#12161c" stroke="#2c3543" stroke-width="1"/>
+  <path d="M28.5 32 L32 28.5 L35.5 32 L32 35.5 Z" fill="#38bdf8" opacity="0.85"/>
+  <ellipse cx="24" cy="22" rx="7" ry="3.2" transform="rotate(-30 24 22)" fill="rgba(255,255,255,0.22)"/>
+</svg>

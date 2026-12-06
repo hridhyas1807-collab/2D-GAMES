@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="128" viewBox="0 0 80 128">
+  <defs>
+    <linearGradient id="blockerBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#334155"/>
+      <stop offset="25%" stop-color="#475569"/>
+      <stop offset="75%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <pattern id="hazard" width="16" height="16" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="16" fill="#f59e0b"/>
+      <rect x="8" width="8" height="16" fill="#111827"/>
+    </pattern>
+  </defs>
+  <rect x="14" y="12" width="58" height="110" rx="14" fill="rgba(7, 25, 48, 0.30)"/>
+  <rect x="10" y="8" width="58" height="110" rx="14" fill="url(#blockerBody)" stroke="#0f172a" stroke-width="2.5"/>
+  <rect x="16" y="15" width="46" height="96" rx="9" fill="url(#hazard)" opacity="0.92"/>
+  <rect x="23" y="23" width="32" height="80" rx="6" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="34" y="34" width="10" height="58" rx="5" fill="#fb923c" stroke="#fed7aa" stroke-width="1.2"/>
+  <circle cx="29" cy="29" r="2.5" fill="#94a3b8"/>
+  <circle cx="49" cy="29" r="2.5" fill="#94a3b8"/>
+  <circle cx="29" cy="97" r="2.5" fill="#94a3b8"/>
+  <circle cx="49" cy="97" r="2.5" fill="#94a3b8"/>
+</svg>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HOCKEY RUSH – 2D Sports Arcade</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Animated ambient hockey arena backdrop -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- MAIN MENU SCREEN -->
+    <section id="main-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-card">
+        <div class="league-badge">PRO RINK EDITION • 2D ARCADE</div>
+        <div class="logo-lockup">
+          <img src="assets/puck.svg" alt="" class="logo-puck" width="54" height="54">
+          <h1 class="game-title">HOCKEY <span>RUSH</span></h1>
+        </div>
+        <p class="tagline">Slice through the defense. Thread the crease. Bury the winner.</p>
+
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-primary btn-lg" type="button">
+            <span class="btn-icon">▶</span> Play Game
+          </button>
+          <button id="btn-level-select" class="btn btn-secondary" type="button">
+            <span class="btn-icon">🏒</span> Level Selection
+          </button>
+          <button id="btn-instructions" class="btn btn-secondary" type="button">
+            <span class="btn-icon">📋</span> Instructions
+          </button>
+          <button id="btn-sound-menu" class="btn btn-toggle" type="button" aria-pressed="true">
+            <span class="sound-dot"></span> Sound: <strong id="sound-menu-label">ON</strong>
+          </button>
+        </div>
+
+        <div class="menu-footer-stats">
+          <div class="stat-pill">
+            <span>BEST SCORE</span>
+            <strong id="menu-best-score">0</strong>
+          </div>
+          <div class="stat-pill">
+            <span>CONTROLS</span>
+            <strong>WASD / Arrows / Mouse Drag</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION SCREEN -->
+    <section id="level-select-screen" class="screen" aria-label="Level Selection">
+      <div class="panel-card">
+        <div class="panel-header">
+          <span class="league-badge">SELECT ARENA</span>
+          <h2>Choose Your Level</h2>
+        </div>
+
+        <div class="level-grid">
+          <article class="level-card" data-level="1">
+            <div class="level-tag beginner">LEVEL 1</div>
+            <h3>BEGINNER</h3>
+            <p class="level-desc">Master puck control on open ice. Navigate past two slow defenders and bury it in the net.</p>
+            <ul class="level-specs">
+              <li><span>Defenders:</span> <strong>2 Slow Skaters</strong></li>
+              <li><span>Blockers:</span> <strong>None</strong></li>
+              <li><span>Time Limit:</span> <strong>No Pressure (∞)</strong></li>
+              <li><span>Allowed Attempts:</span> <strong>5</strong></li>
+            </ul>
+            <button id="btn-start-l1" class="btn btn-primary" type="button">Drop Puck – Level 1</button>
+          </article>
+
+          <article class="level-card challenge-card" data-level="2">
+            <div class="level-tag challenge">LEVEL 2</div>
+            <h3>CHALLENGE</h3>
+            <p class="level-desc">High-speed defense, sweeping hazard blockers, tighter lanes, and a ticking game clock.</p>
+            <ul class="level-specs">
+              <li><span>Defenders:</span> <strong>4 Fast Skaters</strong></li>
+              <li><span>Blockers:</span> <strong>3 Moving Barriers</strong></li>
+              <li><span>Time Limit:</span> <strong>45 Seconds</strong></li>
+              <li><span>Allowed Attempts:</span> <strong>5</strong></li>
+            </ul>
+            <button id="btn-start-l2" class="btn btn-accent" type="button">Drop Puck – Level 2</button>
+          </article>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-level-back" class="btn btn-ghost" type="button">← Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS SCREEN -->
+    <section id="instructions-screen" class="screen" aria-label="Instructions">
+      <div class="panel-card instructions-card">
+        <div class="panel-header">
+          <span class="league-badge">COACH'S PLAYBOOK</span>
+          <h2>How To Play</h2>
+        </div>
+
+        <div class="instructions-grid">
+          <div class="info-box">
+            <h3>⌨️ Keyboard Controls</h3>
+            <p>Use <strong>Arrow Keys</strong> or <strong>W A S D</strong> to glide and steer the puck smoothly across the ice in any direction.</p>
+          </div>
+          <div class="info-box">
+            <h3>🖱️ Mouse Controls</h3>
+            <p><strong>Click and Drag</strong> anywhere on the rink to aim your shot vector and pull power, then release to fire the puck!</p>
+          </div>
+          <div class="info-box">
+            <h3>🚧 Defenders &amp; Blockers</h3>
+            <p>Hitting a defender or hazard blocker slows your puck, bounces it to a safe spot, and costs <strong>1 Attempt</strong>. Exceeding 5 attempts ends the match.</p>
+          </div>
+          <div class="info-box">
+            <h3>🚨 Scoring &amp; Victory</h3>
+            <p>Cross zone lines for bonus points and guide the puck cleanly into the goalpost mouth to score! Beat Level 2 before the clock hits zero.</p>
+          </div>
+        </div>
+
+        <div class="panel-actions">
+          <button id="btn-instructions-play" class="btn btn-primary" type="button">▶ Play Now</button>
+          <button id="btn-instructions-back" class="btn btn-ghost" type="button">← Back to Main Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE GAMEPLAY SCREEN -->
+    <section id="game-screen" class="screen" aria-label="Gameplay">
+      <!-- Broadcast HUD -->
+      <header id="hud" class="hud-bar">
+        <div class="hud-group hud-identity">
+          <div class="hud-chip level-chip">
+            <span class="hud-label">ARENA</span>
+            <strong id="hud-level">LVL 1 • BEGINNER</strong>
+          </div>
+          <div class="hud-chip score-chip">
+            <span class="hud-label">SCORE</span>
+            <strong id="hud-score">0</strong>
+          </div>
+        </div>
+
+        <div class="hud-group hud-metrics">
+          <div class="hud-chip timer-chip" id="timer-chip">
+            <span class="hud-label">TIME LEFT</span>
+            <strong id="hud-timer">NO LIMIT</strong>
+          </div>
+          <div class="hud-chip attempts-chip">
+            <span class="hud-label">ATTEMPTS</span>
+            <div class="attempts-display">
+              <strong id="hud-attempts">1 / 5</strong>
+              <div id="attempts-pips" class="attempts-pips" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="hud-chip progress-chip">
+            <div class="progress-header">
+              <span class="hud-label">GOAL PROGRESS</span>
+              <strong id="hud-progress-text">0%</strong>
+            </div>
+            <div class="progress-track">
+              <div id="hud-progress-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-controls">
+          <button id="btn-sound-hud" class="btn-hud" type="button" title="Toggle Sound" aria-pressed="true">🔊</button>
+          <button id="btn-pause" class="btn-hud" type="button">⏸ Pause</button>
+          <button id="btn-restart" class="btn-hud" type="button">↻ Restart</button>
+          <button id="btn-menu-hud" class="btn-hud btn-hud-danger" type="button">Menu</button>
+        </div>
+      </header>
+
+      <!-- Main Rink Viewport -->
+      <main id="canvas-wrap">
+        <canvas id="game-canvas" width="1000" height="560"></canvas>
+
+        <!-- PAUSE OVERLAY -->
+        <div id="pause-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+          <div class="overlay-card">
+            <span class="league-badge">TIMEOUT CALLED</span>
+            <h2>GAME PAUSED</h2>
+            <p class="overlay-subtitle">Catch your breath and plan the breakaway.</p>
+            <div class="overlay-actions">
+              <button id="btn-resume" class="btn btn-primary" type="button">▶ Resume Game</button>
+              <button id="btn-pause-restart" class="btn btn-secondary" type="button">↻ Restart Level</button>
+              <button id="btn-pause-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VICTORY OVERLAY -->
+        <div id="victory-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Victory">
+          <div class="overlay-card victory-card">
+            <div class="goal-light-bar">🚨 GOAL LIGHT 🚨</div>
+            <h2 id="victory-title">GOAL! LEVEL 1 CLEARED!</h2>
+            <p id="victory-subtitle" class="overlay-subtitle">Top-shelf finish past the defense!</p>
+
+            <div class="score-summary">
+              <div class="summary-row">
+                <span>Final Score</span>
+                <strong id="victory-score" class="big-score">0</strong>
+              </div>
+              <div id="victory-breakdown" class="breakdown-list"></div>
+            </div>
+
+            <div class="overlay-actions">
+              <button id="btn-next-level" class="btn btn-primary" type="button">Next Level →</button>
+              <button id="btn-victory-restart" class="btn btn-secondary" type="button">↻ Replay Level</button>
+              <button id="btn-victory-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- GAME OVER OVERLAY -->
+        <div id="gameover-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+          <div class="overlay-card gameover-card">
+            <span class="league-badge danger-badge">BUZZER SOUNDED</span>
+            <h2>GAME OVER</h2>
+            <p id="gameover-reason" class="overlay-subtitle">You ran out of attempts.</p>
+
+            <div class="score-summary">
+              <div class="summary-row">
+                <span>Final Score</span>
+                <strong id="gameover-score" class="big-score">0</strong>
+              </div>
+            </div>
+
+            <div class="overlay-actions">
+              <button id="btn-retry" class="btn btn-primary" type="button">↻ Retry Level</button>
+              <button id="btn-gameover-menu" class="btn btn-ghost" type="button">Main Menu</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Subtle bottom control legend -->
+      <footer class="controls-strip">
+        <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>Arrows</kbd> Steer</span>
+        <span class="sep">•</span>
+        <span><strong>Click &amp; Drag</strong> Aim &amp; Shoot</span>
+        <span class="sep">•</span>
+        <span><kbd>P</kbd> Pause</span>
+        <span class="sep">•</span>
+        <span><kbd>R</kbd> Restart</span>
+      </footer>
+    </section>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
